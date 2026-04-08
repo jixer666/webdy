@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.web.dao.CommentLikeDao">
+
+    <resultMap type="com.example.web.entity.CommentLike" id="CommentLikeMap">
+        <result property="id" column="id" jdbcType="INTEGER"/>
+        <result property="commentId" column="comment_id" jdbcType="INTEGER"/>
+        <result property="userId" column="user_id" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <!--查询单个-->
+    <select id="queryById" resultMap="CommentLikeMap">
+        select id,
+               comment_id,
+               user_id
+        from comment_like
+        where id = #{id}
+    </select>
+
+    <!--查询指定行数据-->
+    <select id="queryAll" resultMap="CommentLikeMap">
+        select id,
+               comment_id,
+               user_id
+        from comment_like
+    </select>
+
+
+    <!--新增所有列-->
+    <insert id="insert" keyProperty="id" useGeneratedKeys="true">
+        insert into comment_like(comment_id, user_id)
+        values (#{commentId}, #{userId})
+    </insert>
+
+    <insert id="insertBatch" keyProperty="id" useGeneratedKeys="true">
+        insert into comment_like(comment_id, user_id)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+            (#{entity.commentId}, #{entity.userId})
+        </foreach>
+    </insert>
+
+    <insert id="insertOrUpdateBatch" keyProperty="id" useGeneratedKeys="true">
+        insert into comment_like(comment_id, user_id)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+            (#{entity.commentId}, #{entity.userId})
+        </foreach>
+        on duplicate key update
+        comment_id = values(comment_id),
+        user_id = values(user_id)
+    </insert>
+
+    <!--通过主键修改数据-->
+    <update id="update">
+        update comment_like
+        <set>
+            <if test="commentId != null">
+                comment_id = #{commentId},
+            </if>
+            <if test="userId != null">
+                user_id = #{userId},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <!--通过主键删除-->
+    <delete id="deleteById">
+        delete
+        from comment_like
+        where id = #{id}
+    </delete>
+
+</mapper>
+

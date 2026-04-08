@@ -1,0 +1,67 @@
+host:
+  ip: 127.0.0.1
+  password: 123456
+  redisPort: 6379
+  mysqlUser: root
+  mysqlPort: 3306
+  dataBase: webdy
+
+server:
+  port: 9091
+
+
+
+spring:
+  thymeleaf:
+    prefix: /templetes
+    mode: LEGACYHTML5
+    servlet:
+      content-type: text/html
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+    static-path-pattern: /static/**
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 100MB
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://43.143.14.69:3306/webdy?useSSL=false&serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=UTF-8&allowPublicKeyRetrieval=true
+    username: webdy
+    password: webdy123..
+
+  # redis连接信息配置
+  redis:
+    host: 43.143.14.69
+    port: 6379
+    password: jixer666redis
+
+
+knife4j:
+  enable: true
+  production: false
+  basic:
+    enable: false
+    password: root
+    username: 123456
+
+mybatis-plus:
+
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.suse.pet.entity
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+
+
+
+nginx:
+  url: http://127.0.0.1:9091
+
+  mvc: files
+
+

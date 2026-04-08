@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.web.dao.FollowingDao">
+
+    <resultMap type="com.example.web.entity.Following" id="FollowingMap">
+        <result property="id" column="id" jdbcType="INTEGER"/>
+        <result property="userId" column="user_id" jdbcType="INTEGER"/>
+        <result property="follwingId" column="follwing_id" jdbcType="INTEGER"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <!--查询单个-->
+    <select id="queryById" resultMap="FollowingMap">
+        select id,
+               user_id,
+               follwing_id,
+               create_time
+        from following
+        where id = #{id}
+    </select>
+
+    <!--查询指定行数据-->
+    <select id="queryAll" resultMap="FollowingMap">
+        select id,
+               user_id,
+               follwing_id,
+               create_time
+        from following
+    </select>
+
+
+    <!--新增所有列-->
+    <insert id="insert" keyProperty="id" useGeneratedKeys="true">
+        insert into following(user_id, follwing_id, create_time)
+        values (#{userId}, #{follwingId}, #{createTime})
+    </insert>
+
+    <insert id="insertBatch" keyProperty="id" useGeneratedKeys="true">
+        insert into following(user_id, follwing_id, createTime)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+            (#{entity.userId}, #{entity.follwingId}, #{entity.createTime})
+        </foreach>
+    </insert>
+
+    <insert id="insertOrUpdateBatch" keyProperty="id" useGeneratedKeys="true">
+        insert into following(user_id, follwing_id, createTime)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+            (#{entity.userId}, #{entity.follwingId}, #{entity.createTime})
+        </foreach>
+        on duplicate key update
+        user_id = values(user_id),
+        follwing_id = values(follwing_id),
+        create_time = values(createTime)
+    </insert>
+
+    <!--通过主键修改数据-->
+    <update id="update">
+        update following
+        <set>
+            <if test="userId != null">
+                user_id = #{userId},
+            </if>
+            <if test="follwingId != null">
+                follwing_id = #{follwingId},
+            </if>
+            <if test="create_time != null">
+                create_time = #{createTime},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <!--通过主键删除-->
+    <delete id="deleteById">
+        delete
+        from following
+        where id = #{id}
+    </delete>
+
+</mapper>
+

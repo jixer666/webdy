@@ -1,0 +1,17 @@
+.swiper {
+    width: 100%;
+    height: 90vh;
+}
+
+.swiper-slide {
+
+}
+.video-item{
+    height: 90vh;
+    padding-bottom: 20px;
+}
+.video-item-comment{
+    width: 70vw;
+}
+
+

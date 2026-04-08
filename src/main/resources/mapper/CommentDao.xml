@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.web.dao.CommentDao">
+
+    <resultMap type="com.example.web.entity.Comment" id="CommentMap">
+        <result property="id" column="id" jdbcType="INTEGER"/>
+        <result property="videoId" column="video_id" jdbcType="INTEGER"/>
+        <result property="root" column="root" jdbcType="VARCHAR"/>
+        <result property="parent" column="parent" jdbcType="VARCHAR"/>
+        <result property="message" column="message" jdbcType="VARCHAR"/>
+        <result property="replyId" column="reply_id" jdbcType="INTEGER"/>
+        <result property="replyedId" column="replyed_id" jdbcType="INTEGER"/>
+        <result property="level" column="level" jdbcType="INTEGER"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <!--查询单个-->
+    <select id="queryById" resultMap="CommentMap">
+        select
+          id, video_id, root, parent, message, reply_id, replyed_id, level, create_time
+        from comment
+        where id = #{id}
+    </select>
+
+    <!--查询指定行数据-->
+    <select id="queryAll" resultMap="CommentMap">
+        select
+          id, video_id, root, parent, message, reply_id, replyed_id, level, create_time
+        from comment
+    </select>
+
+
+
+    <!--新增所有列-->
+    <insert id="insert" keyProperty="id" useGeneratedKeys="true">
+        insert into comment(video_id, root, parent, message, reply_id, replyed_id, level, create_time)
+        values (#{videoId}, #{root}, #{parent}, #{message}, #{replyId}, #{replyedId}, #{level}, #{createTime})
+    </insert>
+
+    <insert id="insertBatch" keyProperty="id" useGeneratedKeys="true">
+        insert into comment(video_id, root, parent, message, reply_id, replyed_id, level, create_time)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+        (#{entity.videoId}, #{entity.root}, #{entity.parent}, #{entity.message}, #{entity.replyId}, #{entity.replyedId}, #{entity.level}, #{entity.createTime})
+        </foreach>
+    </insert>
+
+    <insert id="insertOrUpdateBatch" keyProperty="id" useGeneratedKeys="true">
+        insert into comment(video_id, root, parent, message, reply_id, replyed_id, level, create_time)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+            (#{entity.videoId}, #{entity.root}, #{entity.parent}, #{entity.message}, #{entity.replyId}, #{entity.replyedId}, #{entity.level}, #{entity.createTime})
+        </foreach>
+        on duplicate key update
+        video_id = values(video_id),
+        root = values(root),
+        parent = values(parent),
+        message = values(message),
+        reply_id = values(reply_id),
+        replyed_id = values(replyed_id),
+        level = values(level),
+        create_time = values(create_time)
+    </insert>
+
+    <!--通过主键修改数据-->
+    <update id="update">
+        update comment
+        <set>
+            <if test="videoId != null">
+                video_id = #{videoId},
+            </if>
+            <if test="root != null and root != ''">
+                root = #{root},
+            </if>
+            <if test="parent != null and parent != ''">
+                parent = #{parent},
+            </if>
+            <if test="message != null and message != ''">
+                message = #{message},
+            </if>
+            <if test="replyId != null">
+                reply_id = #{replyId},
+            </if>
+            <if test="replyedId != null">
+                replyed_id = #{replyedId},
+            </if>
+            <if test="level != null">
+                level = #{level},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <!--通过主键删除-->
+    <delete id="deleteById">
+        delete from comment where id = #{id}
+    </delete>
+
+</mapper>
+

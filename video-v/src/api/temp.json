@@ -1,0 +1,30 @@
+{
+  "userDetail": {
+    "userId": 2,
+    "avatar": "http://localhost:9091/file/f4c1e406-cace-488c-9090-2547580c851d.jpg",
+    "isFollow": false,
+    "name": "仓鼠"
+  },
+  "videoDetail": {
+    "videoId": 28,
+    "sortId": 7,
+    "thumbnail": "http://localhost:9091/file/ec86ecd9-d86b-4a01-9233-a74f5d1f27ff.jpg",
+    "title": "dsadsa",
+    "time": "8",
+    "address": "sadsa",
+    "description": "dsadsadsa",
+    "type": 0,
+    "url": "http://localhost:9091/file/f0d23dc7-f7c9-4a06-967b-a56d2a4a980f.mp4",
+    "createTime": "2023-04-24T21:29:46"
+  },
+  "lcczDetail": {
+    "likeCount": 0,
+    "isLike": null,
+    "commentCount": 0,
+    "collectCount": 0,
+    "isCollect": null,
+    "zzhuanfaCount": 0
+  },
+  "videoCount": 18,
+  "createTime": "2023-04-24T21:29:46"
+}
